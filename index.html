@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dariya Mart — Fresh Fish from the Sea to Your Doorstep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="navigateTo('home'); return false;">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#1a3a5c" stroke="#2563eb" stroke-width="2"/>
+            <path d="M10 20c0 0 4-6 10-6s10 6 10 6-4 6-10 6-10-6-10-6z" fill="#fff" opacity="0.92"/>
+            <path d="M28 16c2-2 4-1 4 1s-2 3-4 1" fill="#38bdf8"/>
+            <circle cx="16.5" cy="19.5" r="1.8" fill="#1a3a5c"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Dariya</span>
+          <span class="logo-name">Mart</span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#" class="nav-link active" data-page="home" data-i18n="nav_home" onclick="navigateTo('home'); return false;">Home</a>
+        <a href="#" class="nav-link" data-page="shop" data-i18n="nav_shop" onclick="navigateTo('shop'); return false;">Shop</a>
+        <a href="#" class="nav-link" data-page="vendors" data-i18n="nav_vendors" onclick="navigateTo('vendors'); return false;">Vendors</a>
+        <a href="#" class="nav-link" data-page="auctions" data-i18n="nav_auctions" onclick="navigateTo('auctions'); return false;">Auctions</a>
+        <a href="#" class="nav-link" data-page="careers" data-i18n="nav_careers" onclick="navigateTo('careers'); return false;">Careers</a>
+        <a href="#" class="nav-link mobile-only-link" data-page="orders" data-i18n="nav_orders" onclick="navigateTo('orders'); return false;">My Orders</a>
+        <a href="#" class="nav-link mobile-only-link" data-page="sell" data-i18n="nav_sell" onclick="navigateTo('sell'); return false;">Sell on Dariya</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-action-link" data-i18n="nav_orders" onclick="navigateTo('orders'); return false;">My Orders</a>
+        <a href="#" class="btn btn-outline nav-sell-btn" data-i18n="nav_sell" onclick="navigateTo('sell'); return false;">Sell on Dariya</a>
+
+        <!-- Top Language Picker -->
+        <div class="nav-lang-wrap">
+          <button class="nav-lang-pill" onclick="toggleNavLangMenu(event)" title="Change language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+            </svg>
+            <span id="navLangLabel">EN</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="nav-lang-dropdown" id="navLangDropdown">
+            <button class="lang-option active" data-lang="en" onclick="switchLanguage('en')">🇬🇧 English</button>
+            <button class="lang-option" data-lang="hi" onclick="switchLanguage('hi')">🇮🇳 हिन्दी (Hindi)</button>
+            <button class="lang-option" data-lang="mr" onclick="switchLanguage('mr')">🇮🇳 मराठी (Marathi)</button>
+            <button class="lang-option" data-lang="gu" onclick="switchLanguage('gu')">🇮🇳 ગુજરાતી (Gujarati)</button>
+            <button class="lang-option" data-lang="ur" onclick="switchLanguage('ur')">🇵🇰 اردو (Urdu)</button>
+          </div>
+        </div>
+
+        <!-- Notification Center Bell -->
+        <div class="notif-bell-wrap">
+          <button class="icon-btn" id="notifBellBtn" onclick="toggleNotifDrawer(event)" title="Notifications & Audio Playback">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 01-3.46 0"/>
+            </svg>
+            <span class="badge-dot" id="notifCount">2</span>
+          </button>
+          <div class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+              <strong data-i18n="notif_title">Notifications</strong>
+              <button class="review-listen" onclick="playAllNotifications()">
+                🔊 <span data-i18n="play_all">Play all</span>
+              </button>
+            </div>
+            <div class="notif-drawer-list" id="notifDrawerList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-sign-in" onclick="toggleAuthModal()" id="authBtn" data-i18n="nav_signin">Sign in</button>
+
+        <div class="cart-icon" onclick="navigateTo('cart')" title="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LANGUAGE FLOAT ===== -->
+  <div class="language-float" id="langFloat">
+    <button class="lang-btn" onclick="toggleLangPanel()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+      </svg>
+      <span id="currentLangLabel">EN</span>
+    </button>
+    <div class="lang-panel" id="langPanel">
+      <div class="lang-panel-title" data-i18n="choose_lang">Choose Language</div>
+      <button class="lang-option active" data-lang="en" onclick="switchLanguage('en')">🇬🇧 English</button>
+      <button class="lang-option" data-lang="hi" onclick="switchLanguage('hi')">🇮🇳 हिन्दी</button>
+      <button class="lang-option" data-lang="mr" onclick="switchLanguage('mr')">🇮🇳 मराठी</button>
+      <button class="lang-option" data-lang="gu" onclick="switchLanguage('gu')">🇮🇳 ગુજરાતી</button>
+      <button class="lang-option" data-lang="ur" onclick="switchLanguage('ur')">🇵🇰 اردو</button>
+    </div>
+  </div>
+
+  <!-- ===== ACCESSIBILITY / LISTEN MODE FLOAT ===== -->
+  <div class="a11y-float">
+    <div class="listen-status-pill" id="listenStatusPill" style="display:none;">
+      <span class="wave-bars"><i></i><i></i><i></i></span>
+      <span data-i18n="listen_on_short">Listen Mode ON</span>
+      <button onclick="stopSpeaking()" title="Stop audio">⏹</button>
+    </div>
+    <button class="a11y-btn" id="a11yBtn" onclick="toggleListenMode()" title="Listen mode — tap any message, review or text to hear it aloud">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="mainContent">
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section class="page active" id="page-home">
+      <!-- Hero with Real Harbor Photography -->
+      <div class="hero">
+        <div class="hero-bg">
+          <img src="assets/images/hero-market.jpg" alt="Local fisherwomen sorting fresh morning catch at coastal dock" class="hero-photo">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="hero-content">
+          <span class="hero-badge" data-i18n="hero_badge">Prime catch, landed this morning</span>
+          <h1 class="hero-title" data-i18n="hero_title">Fresh fish from the sea<br>to your doorstep</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Buy directly from fish vendors, fishermen and local fish shops. Tap the mic and say what you want in Hindi, Marathi or Gujarati. The app is in English, your voice can be in your language.</p>
+
+          <div class="hero-search">
+            <div class="search-container">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" class="search-input" id="heroSearch" data-i18n-placeholder="search_placeholder" placeholder="Search pomfret, prawns, crab..." onkeydown="if(event.key==='Enter') handleHeroSearch()">
+              <div class="search-voice-group">
+                <div class="voice-lang-select">
+                  <select id="voiceLangSelect" onchange="setVoiceLang(this.value)">
+                    <option value="hi-IN">Speak Hindi</option>
+                    <option value="mr-IN">Speak Marathi</option>
+                    <option value="gu-IN">Speak Gujarati</option>
+                    <option value="ur-IN">Speak Urdu</option>
+                    <option value="en-IN">Speak English</option>
+                  </select>
+                </div>
+                <button class="voice-btn" onclick="startVoiceInput('heroSearch', event)" title="Voice search">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                    <path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- One-Screen Main Actions Bar -->
+          <div class="hero-actions-bar">
+            <button class="hero-action-card" onclick="navigateTo('shop')">
+              <span class="action-icon">🐟</span>
+              <div>
+                <strong data-i18n="act_buy_title">Buy Fresh Fish</strong>
+                <small data-i18n="act_buy_sub">Browse morning catch</small>
+              </div>
+            </button>
+            <button class="hero-action-card" onclick="navigateTo('negotiate', 1)">
+              <span class="action-icon">💬</span>
+              <div>
+                <strong data-i18n="act_bargain_title">Negotiate Price</strong>
+                <small data-i18n="act_bargain_sub">Bargain before confirming</small>
+              </div>
+            </button>
+            <button class="hero-action-card" onclick="navigateTo('auctions')">
+              <span class="action-icon">🔨</span>
+              <div>
+                <strong data-i18n="act_auction_title">Live Auctions</strong>
+                <small data-i18n="act_auction_sub">Bid per kg at docks</small>
+              </div>
+            </button>
+            <button class="hero-action-card" onclick="navigateTo('sell')">
+              <span class="action-icon">🎤</span>
+              <div>
+                <strong data-i18n="act_sell_title">Sell by Voice</strong>
+                <small data-i18n="act_sell_sub">List catch in seconds</small>
+              </div>
+            </button>
+            <button class="hero-action-card" onclick="navigateTo('careers')">
+              <span class="action-icon">💼</span>
+              <div>
+                <strong data-i18n="act_jobs_title">Find Work</strong>
+                <small data-i18n="act_jobs_sub">Daily &amp; monthly jobs</small>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop by Type -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="shop_by_type">Shop by type</h2>
+          <button class="listen-inline-btn" onclick="speakSection('Shop by type: Fresh Seafood, Ready to Cook, Ready to Fry, Frozen Seafood, Meal Kits, and Accessories.')">
+            🔊 <span data-i18n="listen">Listen</span>
+          </button>
+        </div>
+        <div class="category-visual-grid">
+          <button class="cat-card" onclick="navigateTo('shop', 'Fresh Seafood')">
+            <img src="assets/images/silver-pomfret.jpg" alt="Fresh Seafood">
+            <span data-i18n="cat_fresh">Fresh Seafood</span>
+          </button>
+          <button class="cat-card" onclick="navigateTo('shop', 'Ready to Cook')">
+            <img src="assets/images/surmai-steaks.jpg" alt="Ready to Cook">
+            <span data-i18n="cat_cook">Ready to Cook</span>
+          </button>
+          <button class="cat-card" onclick="navigateTo('shop', 'Ready to Fry')">
+            <img src="assets/images/bombil-fry.jpg" alt="Ready to Fry">
+            <span data-i18n="cat_fry">Ready to Fry</span>
+          </button>
+          <button class="cat-card" onclick="navigateTo('shop', 'Frozen Seafood')">
+            <img src="assets/images/frozen-surmai.jpg" alt="Frozen Seafood">
+            <span data-i18n="cat_frozen">Frozen Seafood</span>
+          </button>
+          <button class="cat-card" onclick="navigateTo('shop', 'Meal Kits')">
+            <img src="assets/images/koli-curry-kit.jpg" alt="Meal Kits">
+            <span data-i18n="cat_kits">Meal Kits</span>
+          </button>
+          <button class="cat-card" onclick="navigateTo('shop', 'Accessories')">
+            <img src="assets/images/ice-box.jpg" alt="Accessories">
+            <span data-i18n="cat_acc">Accessories</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Today's Catch -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="todays_catch">Today's catch</h2>
+          <a href="#" class="see-all" data-i18n="see_all" onclick="navigateTo('shop'); return false;">See everything →</a>
+        </div>
+        <div class="product-grid" id="todaysCatch">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Meet Featured Local Vendors Preview -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="featured_vendors">Trusted dock vendors</h2>
+          <a href="#" class="see-all" data-i18n="meet_all_vendors" onclick="navigateTo('vendors'); return false;">Meet all vendors →</a>
+        </div>
+        <div class="vendors-strip" id="homeVendorsStrip">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- How it Works -->
+      <div class="how-it-works-band">
+        <div class="section how-it-works">
+          <h2 class="section-title" data-i18n="how_it_works">How it works</h2>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-icon">🎤</div>
+              <h3 data-i18n="step1_title">Speak or search</h3>
+              <p data-i18n="step1_desc">Say what fish you want in your language or type it in the search bar.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-icon">🐟</div>
+              <h3 data-i18n="step2_title">Pick your fish</h3>
+              <p data-i18n="step2_desc">Browse fresh catches from local vendors. Listen to reviews &amp; check freshness.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-icon">💬</div>
+              <h3 data-i18n="step3_title">Negotiate price</h3>
+              <p data-i18n="step3_desc">Chat or speak with the vendor, bargain the rate, and confirm your agreed price.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <div class="step-icon">🚚</div>
+              <h3 data-i18n="step4_title">Get it delivered</h3>
+              <p data-i18n="step4_desc">Fresh iced fish arrives at your door. Pay cash on delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Become a Seller -->
+      <div class="section seller-cta">
+        <div class="seller-cta-content">
+          <div class="seller-cta-photo">
+            <img src="assets/images/seller-catch.jpg" alt="Local fish vendor holding fresh morning catch tray">
+          </div>
+          <div class="seller-cta-text">
+            <span class="seller-pill" data-i18n="seller_pill">Zero commission for 3 months</span>
+            <h2 data-i18n="seller_cta_title">Are you a fish vendor?</h2>
+            <p data-i18n="seller_cta_desc">List your daily catch with just your voice. No typing or smartphone expertise needed. Speak in Hindi, Marathi, Gujarati or Urdu — we turn it into a live shop listing.</p>
+            <div class="seller-cta-btns">
+              <button class="btn btn-primary btn-lg" data-i18n="start_selling" onclick="navigateTo('sell')">Start selling</button>
+              <button class="btn btn-outline" onclick="speakText('Are you a fish vendor? List your daily catch with just your voice in Hindi, Marathi, Gujarati or Urdu.')">
+                🔊 <span data-i18n="listen">Listen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOP PAGE ==================== -->
+    <section class="page" id="page-shop">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h1 class="page-title" id="shopPageTitle">Fresh Seafood</h1>
+            <p class="page-subtitle-filter" id="vendorFilterTag" style="display:none;"></p>
+          </div>
+          <button class="listen-inline-btn" onclick="speakShopSummary()">
+            🔊 <span data-i18n="listen_catalog">Read listings aloud</span>
+          </button>
+        </div>
+
+        <div class="shop-controls">
+          <div class="search-bar-inline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="shopSearch" data-i18n-placeholder="shop_search_ph" placeholder="Search fish or seller (e.g. pomfret, paplet, surmai)" oninput="filterProducts()">
+          </div>
+          <div class="location-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <input type="text" id="locationSearch" placeholder="Fish near you: Worli, Sassoon Dock, Versova..." oninput="filterProducts()">
+          </div>
+          <div class="voice-search-inline">
+            <select class="voice-lang-mini" id="shopVoiceLang" onchange="setVoiceLang(this.value)">
+              <option value="hi-IN">Speak Hindi</option>
+              <option value="mr-IN">Speak Marathi</option>
+              <option value="gu-IN">Speak Gujarati</option>
+              <option value="ur-IN">Speak Urdu</option>
+              <option value="en-IN">Speak English</option>
+            </select>
+            <button class="voice-btn-sm" onclick="startVoiceInput('shopSearch', event)" title="Speak to search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="shopTabs">
+          <button class="tab active" data-cat="All" onclick="filterByCategory('All')">All</button>
+          <button class="tab" data-cat="Fresh Seafood" onclick="filterByCategory('Fresh Seafood')">Fresh Seafood</button>
+          <button class="tab" data-cat="Ready to Cook" onclick="filterByCategory('Ready to Cook')">Ready to Cook</button>
+          <button class="tab" data-cat="Ready to Fry" onclick="filterByCategory('Ready to Fry')">Ready to Fry</button>
+          <button class="tab" data-cat="Frozen Seafood" onclick="filterByCategory('Frozen Seafood')">Frozen Seafood</button>
+          <button class="tab" data-cat="Meal Kits" onclick="filterByCategory('Meal Kits')">Meal Kits</button>
+          <button class="tab" data-cat="Accessories" onclick="filterByCategory('Accessories')">Accessories</button>
+        </div>
+
+        <div class="product-grid" id="shopProducts">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT DETAIL PAGE ==================== -->
+    <section class="page" id="page-product">
+      <div class="page-container">
+        <button class="back-btn" onclick="navigateTo('shop')">← <span data-i18n="back_shop">Back to shop</span></button>
+        <div class="product-detail" id="productDetail">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VENDORS PAGE ==================== -->
+    <section class="page" id="page-vendors">
+      <div class="page-container">
+        <h1 class="page-title" data-i18n="vendors_title">Meet our vendors</h1>
+        <p class="page-desc" data-i18n="vendors_desc">Fishermen, women fish vendors, local shops and restaurants. Buy straight from the person who caught or cut your fish.</p>
+        <div class="vendors-grid" id="vendorsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUCTIONS PAGE ==================== -->
+    <section class="page" id="page-auctions">
+      <div class="page-container">
+        <h1 class="page-title" data-i18n="auctions_title">Live fish auctions</h1>
+        <p class="page-desc" data-i18n="auctions_desc">Fresh catch listed by sellers. Fish shops and restaurants bid per kg, the highest bid when the timer ends wins. Fixed-price shopping stays in the <a href="#" onclick="navigateTo('shop'); return false;" style="color:var(--blue);font-weight:600;">shop</a>.</p>
+        <div class="auctions-grid" id="auctionsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAREERS PAGE ==================== -->
+    <section class="page" id="page-careers">
+      <div class="page-container">
+        <h1 class="page-title" data-i18n="careers_title">Dariya Careers</h1>
+        <p class="page-desc" data-i18n="careers_desc">Work and earning opportunities across the seafood chain. Pay, shifts and job type are shown up front. Browse roles and apply directly in one tap or with your voice.</p>
+        <div class="job-tabs" id="jobTabs">
+          <button class="tab active" onclick="filterJobs('All', this)">All jobs</button>
+          <button class="tab" onclick="filterJobs('Fish cutter', this)">Fish cutter</button>
+          <button class="tab" onclick="filterJobs('Packaging', this)">Packaging</button>
+          <button class="tab" onclick="filterJobs('Delivery partner', this)">Delivery partner</button>
+          <button class="tab" onclick="filterJobs('Quality checker', this)">Quality checker</button>
+          <button class="tab" onclick="filterJobs('Cold storage', this)">Cold storage</button>
+          <button class="tab" onclick="filterJobs('Marketing', this)">Marketing</button>
+          <button class="tab" onclick="filterJobs('Customer support', this)">Customer support</button>
+        </div>
+        <div class="jobs-list" id="jobsList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ORDERS PAGE ==================== -->
+    <section class="page" id="page-orders">
+      <div class="page-container">
+        <h1 class="page-title" data-i18n="orders_title">My orders</h1>
+        <div class="orders-tabs" id="ordersTabs">
+          <button class="tab active" onclick="showOrderTab('orders', this)">Orders</button>
+          <button class="tab" onclick="showOrderTab('applications', this)">Job applications <span class="tab-pill-count" id="appsCountBadge">0</span></button>
+        </div>
+        <div id="ordersContent">
+          <div class="empty-state" id="emptyOrders">
+            <div class="empty-icon">📦</div>
+            <h3>No orders yet.</h3>
+            <p>Browse our fresh seafood and place your first order!</p>
+            <button class="btn btn-primary" onclick="navigateTo('shop')">Start shopping</button>
+          </div>
+          <div class="orders-list" id="ordersList" style="display:none;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div id="applicationsContent" style="display:none;">
+          <div class="empty-state" id="emptyApplications">
+            <div class="empty-icon">💼</div>
+            <h3>No applications yet.</h3>
+            <p>Browse available jobs across Mumbai docks and apply!</p>
+            <button class="btn btn-primary" onclick="navigateTo('careers')">Browse jobs</button>
+          </div>
+          <div class="orders-list" id="applicationsList" style="display:none;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CART PAGE ==================== -->
+    <section class="page" id="page-cart">
+      <div class="page-container">
+        <h1 class="page-title" data-i18n="cart_title">Your cart</h1>
+        <div id="cartContent">
+          <div class="empty-state" id="emptyCart">
+            <div class="empty-icon">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Browse our fresh seafood to get started!</p>
+            <button class="btn btn-primary" onclick="navigateTo('shop')">Browse shop</button>
+          </div>
+          <div id="cartItems" style="display:none;">
+            <div class="cart-layout">
+              <div class="cart-items-list" id="cartItemsList">
+                <!-- Populated by JS -->
+              </div>
+              <div class="cart-summary">
+                <div class="cart-total">
+                  <span>Total</span>
+                  <span id="cartTotal">₹0</span>
+                </div>
+                <div id="cartSavingsBanner" class="savings-banner" style="display:none;"></div>
+                <div class="delivery-section">
+                  <h3>Delivery details</h3>
+                  <div class="form-group">
+                    <label>I am ordering as</label>
+                    <div class="radio-group">
+                      <label class="radio-label"><input type="radio" name="orderType" value="home" checked> Home customer</label>
+                      <label class="radio-label"><input type="radio" name="orderType" value="restaurant"> Restaurant / shop</label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Delivery address</label>
+                    <div class="voice-input-group">
+                      <input type="text" id="addressInput" placeholder="Type or speak your address">
+                      <button class="voice-btn-sm" onclick="startVoiceInput('addressInput', event)" title="Speak address">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                          <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                          <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="voice-address-hint">
+                      <select class="voice-lang-mini" onchange="setVoiceLang(this.value)">
+                        <option value="hi-IN">Speak Hindi</option>
+                        <option value="mr-IN">Speak Marathi</option>
+                        <option value="gu-IN">Speak Gujarati</option>
+                        <option value="ur-IN">Speak Urdu</option>
+                        <option value="en-IN">Speak English</option>
+                      </select>
+                      <span>Or speak your address</span>
+                    </div>
+                  </div>
+                  <div class="payment-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    Payment: Cash on delivery. Online payment is not available yet.
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-lg btn-block" id="placeOrderBtn" onclick="placeOrder()">
+                  Place order · <span id="orderTotal">₹0</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SELL PAGE ==================== -->
+    <section class="page" id="page-sell">
+      <div class="page-container">
+        <h1 class="page-title" data-i18n="sell_title">Sell on Dariya Mart</h1>
+        <p class="page-welcome" id="sellerWelcome">Welcome, Laxmi Fish Stall.</p>
+
+        <div class="sell-tabs" id="sellTabs">
+          <button class="tab active" data-sell="voice" onclick="showSellTab('voice', this)">List by voice</button>
+          <button class="tab" data-sell="products" onclick="showSellTab('products', this)">My products</button>
+          <button class="tab" data-sell="orders" onclick="showSellTab('orders', this)">Orders</button>
+          <button class="tab" data-sell="auction" onclick="showSellTab('auction', this)">Auction</button>
+          <button class="tab" data-sell="jobs" onclick="showSellTab('jobs', this)">Jobs</button>
+          <button class="tab" data-sell="profile" onclick="showSellTab('profile', this)">Shop profile</button>
+        </div>
+
+        <!-- Voice Listing -->
+        <div class="sell-content active" id="sellVoice">
+          <div class="voice-listing-card">
+            <h3>Dariya Voice</h3>
+            <p>Tap the mic and say what you have, for example <em>"Aaj mere paas 10 kilo Surmai hai, 500 rupaye kilo."</em> Check the draft before it goes live.</p>
+            <div class="voice-listing-lang">
+              <select id="sellVoiceLang" onchange="setVoiceLang(this.value)">
+                <option value="hi-IN">Speak Hindi</option>
+                <option value="mr-IN">Speak Marathi</option>
+                <option value="gu-IN">Speak Gujarati</option>
+                <option value="ur-IN">Speak Urdu</option>
+                <option value="en-IN">Speak English</option>
+              </select>
+            </div>
+            <button class="voice-btn-large" id="sellVoiceBtn" onclick="startVoiceInput('sellVoiceText', event)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </button>
+            <div class="voice-sample-row">
+              <button class="quick-offer" onclick="fillVoiceSample('Aaj mere paas 10 kilo Surmai hai, 500 rupaye kilo.')">Try Hindi Sample</button>
+              <button class="quick-offer" onclick="fillVoiceSample('आज माझ्याकडे 8 किलो पापलेट आहे, 620 रुपये किलो.')">Try Marathi Sample</button>
+            </div>
+            <textarea id="sellVoiceText" class="voice-textarea" placeholder="Your words appear here. You can also type."></textarea>
+            <button class="btn btn-primary btn-block" onclick="createVoiceListing()">Make my listing</button>
+            <a href="#" class="text-link" onclick="showSellTab('manual'); return false;">Or fill the form by hand</a>
+
+            <!-- Draft Review Card -->
+            <div id="voiceDraftPreview" class="voice-draft-box" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Manual Listing Form -->
+        <div class="sell-content" id="sellManual">
+          <div class="listing-form">
+            <h3>Create a listing</h3>
+            <div class="form-group">
+              <label>Fish name</label>
+              <input type="text" id="manualFishName" placeholder="e.g. Silver Pomfret, Surmai, Rawas">
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="manualFishCat">
+                <option>Fresh Seafood</option>
+                <option>Ready to Cook</option>
+                <option>Ready to Fry</option>
+                <option>Frozen Seafood</option>
+                <option>Meal Kits</option>
+                <option>Accessories</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Price (₹/kg)</label>
+                <input type="number" id="manualFishPrice" placeholder="e.g. 650">
+              </div>
+              <div class="form-group">
+                <label>Available qty (kg)</label>
+                <input type="number" id="manualFishQty" placeholder="e.g. 10">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="manualFishDesc" placeholder="Tell buyers about your fish..."></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="publishManualListing()">Publish listing</button>
+          </div>
+        </div>
+
+        <!-- My Products -->
+        <div class="sell-content" id="sellProducts">
+          <div id="sellerProductsGrid" class="product-grid"></div>
+        </div>
+
+        <!-- Seller Orders -->
+        <div class="sell-content" id="sellOrders">
+          <div id="sellerOrdersList" class="orders-list"></div>
+        </div>
+
+        <!-- Auction -->
+        <div class="sell-content" id="sellAuction">
+          <div class="listing-form">
+            <h3>Create an auction</h3>
+            <div class="form-group">
+              <label>Fish name</label>
+              <input type="text" id="aucFishName" placeholder="e.g. Pomfret">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Quantity (kg)</label>
+                <input type="number" id="aucQty" placeholder="e.g. 50">
+              </div>
+              <div class="form-group">
+                <label>Minimum bid (₹/kg)</label>
+                <input type="number" id="aucMinBid" placeholder="e.g. 400">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Auction duration</label>
+              <select id="aucDuration">
+                <option>30m</option>
+                <option>1h</option>
+                <option>2h</option>
+                <option>6h</option>
+                <option>12h</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="createSellerAuction()">Start auction</button>
+          </div>
+        </div>
+
+        <!-- Jobs -->
+        <div class="sell-content" id="sellJobs">
+          <div class="listing-form">
+            <h3>Post a job</h3>
+            <div class="form-group">
+              <label>Job title</label>
+              <input type="text" id="jobPostTitle" placeholder="e.g. Fish cutter and cleaner">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Pay (₹/day)</label>
+                <input type="number" id="jobPostPay" placeholder="e.g. 600">
+              </div>
+              <div class="form-group">
+                <label>Shift</label>
+                <input type="text" id="jobPostShift" placeholder="e.g. 5am to 12pm">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Job type</label>
+              <select id="jobPostType">
+                <option>Fish cutter</option>
+                <option>Packaging</option>
+                <option>Delivery partner</option>
+                <option>Quality checker</option>
+                <option>Cold storage</option>
+                <option>Marketing</option>
+                <option>Customer support</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="postSellerJob()">Post job</button>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="sell-content" id="sellProfile">
+          <div class="listing-form">
+            <h3>Shop profile</h3>
+            <div class="form-group">
+              <label>Shop name</label>
+              <input type="text" id="profShopName" value="Laxmi Fish Stall">
+            </div>
+            <div class="form-group">
+              <label>Owner name</label>
+              <input type="text" id="profOwnerName" value="Laxmi Bhoir">
+            </div>
+            <div class="form-group">
+              <label>Vendor type</label>
+              <select id="profVendorType">
+                <option>Fisherman</option>
+                <option>Women fish vendor</option>
+                <option>Fish shop</option>
+                <option>Restaurant supplier</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="profLocation" value="Versova, Mumbai">
+            </div>
+            <div class="form-group">
+              <label>About your shop</label>
+              <textarea id="profDesc">Daily catch from Versova with frozen and cut options.</textarea>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="saveSellerProfile()">Save profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEGOTIATE PAGE ==================== -->
+    <section class="page" id="page-negotiate">
+      <div class="page-container">
+        <button class="back-btn" onclick="navigateTo('product', currentProduct ? currentProduct.id : 1)">← <span data-i18n="back">Back</span></button>
+        <div class="negotiate-container" id="negotiateContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Dariya Mart</h3>
+        <p data-i18n="footer_tagline">From Fishermen to Families.<br>One Digital Ocean.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" data-i18n="footer_shop" onclick="navigateTo('shop'); return false;">Shop fish and accessories</a>
+        <a href="#" data-i18n="footer_auctions" onclick="navigateTo('auctions'); return false;">Live fish auctions</a>
+        <a href="#" data-i18n="footer_careers" onclick="navigateTo('careers'); return false;">Dariya Careers</a>
+      </div>
+      <div class="footer-links">
+        <a href="#" data-i18n="footer_seller" onclick="navigateTo('sell'); return false;">Become a seller</a>
+        <a href="#" data-i18n="footer_vendors" onclick="navigateTo('vendors'); return false;">Meet our vendors</a>
+        <a href="#" data-i18n="footer_orders" onclick="navigateTo('orders'); return false;">Track an order</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dariya Mart. Built for India's coastal fishing communities.</p>
+    </div>
+  </footer>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-overlay" id="authModal" onclick="if(event.target===this) toggleAuthModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="toggleAuthModal()">×</button>
+      <h2>Welcome to Dariya Mart</h2>
+      <div class="auth-tabs">
+        <button class="tab active" onclick="showAuthTab('login', this)">Sign in</button>
+        <button class="tab" onclick="showAuthTab('register', this)">Register</button>
+      </div>
+      <div id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="loginPhone" placeholder="+91 98765 43210">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="signIn()">Send OTP &amp; Sign in</button>
+      </div>
+      <div id="registerForm" class="auth-form" style="display:none;">
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" id="regName" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="regPhone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>I am a</label>
+          <select id="regRole">
+            <option>Buyer</option>
+            <option>Seller</option>
+            <option>Job Seeker</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="signIn()">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== JOB APPLICATION MODAL ===== -->
+  <div class="modal-overlay" id="jobModal" onclick="if(event.target===this) closeJobModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeJobModal()">×</button>
+      <h2 id="jobModalTitle">Apply for job</h2>
+      <p id="jobModalMeta" style="font-size:13px;color:var(--gray-500);margin-bottom:16px;"></p>
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="jobAppName" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Phone number</label>
+        <input type="tel" id="jobAppPhone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Experience / message (type or speak)</label>
+        <div class="voice-input-group">
+          <input type="text" id="jobAppNote" placeholder="e.g. 2 years fish cleaning experience">
+          <button class="voice-btn-sm" onclick="startVoiceInput('jobAppNote', event)" title="Speak note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+              <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="submitJobApplication()">Submit application</button>
+    </div>
+  </div>
+
+  <!-- ===== NOTIFICATION TOAST ===== -->
+  <div class="notification" id="notification">
+    <div class="notification-content">
+      <span id="notificationText"></span>
+      <button class="notification-listen" onclick="speakText(document.getElementById('notificationText').textContent)" title="Play notification aloud">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 010 7.07"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== VOICE INDICATOR + COMPETITION DEMO SAMPLES ===== -->
+  <div class="voice-indicator" id="voiceIndicator">
+    <div class="voice-pulse"></div>
+    <span id="voiceIndicatorTitle">Listening...</span>
+    <p id="voiceLivePreview" class="voice-live-preview">Speak into your microphone or tap a sample phrase below:</p>
+    <div class="voice-demo-chips" id="voiceDemoChips">
+      <!-- Populated dynamically by JS -->
+    </div>
+    <button onclick="stopVoice()">Done / Stop</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
